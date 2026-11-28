@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-28
+
+First release archived on Zenodo, with a DOI. No changes to the code.
+
+### Changed
+
+- README: PyPI, Python-version and documentation badges; installation notes
+  updated now that the package is on PyPI.
+
 ## [0.1.0] - 2026-11-28
 
 First release as an installable package, `nanofoams`. It is a rewrite of the
@@ -48,4 +57,5 @@ None of these affect the results of Vazquez von Bibow et al., Comput. Mater.
 Sci. 236 (2024) 112884, which use only the generation step and measure
 topology with OVITO.
 
+[0.1.1]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.0
