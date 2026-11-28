@@ -89,7 +89,13 @@ Decisiones técnicas por defecto (todas discutibles):
 - `pyproject.toml`, layout `src/`, ruff, pytest, pre-commit, CI (Linux/Windows/macOS × 2–3 versiones de Python).
 - **Tests de regresión ("golden")**: correr el código legacy en espumas chicas (sc/bcc/fcc, ~10⁴ átomos) con direcciones y fases fijadas, y guardar f y los tipos como fixtures. Todo lo nuevo se valida contra esto.
 
-### Fase 2 — Núcleo refactorizado (equivalente al original)
+### Fase 2 — Núcleo refactorizado (equivalente al original) ✅
+
+Nota: con el input de ejemplo (`legacy/nanofoams_input.txt`, L = 50.2 en caja 330.3)
+el H² ideal (~14) tiene solo 24 direcciones; con el filtro de ≥ 48 el L logrado es
+~29.4. El legacy hace lo mismo y solo lo imprime. Para la Fase 5: que la CLI lo
+advierta claramente.
+
 - `params.py`, `directions.py`, `lattice.py`, `field.py` y el backend `numpy_direct` (el algoritmo de la tesis, limpio).
 - Corregir los puntos 2–4 del diagnóstico (semilla única, normalización, validación de caja/periodicidad).
 - Tests unitarios: enumeración de [hkl] (conteos conocidos, p. ej. H²=54 → 48 direcciones), media de direcciones ≈ 0, cero duplicados ni antipodales, periodicidad f(x) = f(x + a·e_i), conteo de átomos por red.
