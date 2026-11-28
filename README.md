@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/nanofoams.svg)](https://pypi.org/project/nanofoams/)
 [![CI](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://nicolasvazquez95.github.io/nanofoams/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637867.svg)](https://doi.org/10.5281/zenodo.24637867)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Periodic stochastic bicontinuous structures for atomistic simulations.**
@@ -82,8 +83,10 @@ If you use this code, please cite:
 > Materials Science 236 (2024) 112884.
 > [doi:10.1016/j.commatsci.2024.112884](https://doi.org/10.1016/j.commatsci.2024.112884)
 
-and the method, C. Soyarslan, S. Bargmann, M. Pradas, J. Weissmüller, Acta
-Materialia 149 (2018) 326-340. BibTeX entries are in
+the software itself, archived on Zenodo
+([doi:10.5281/zenodo.24637867](https://doi.org/10.5281/zenodo.24637867), all versions), and the method,
+C. Soyarslan, S. Bargmann, M. Pradas, J. Weissmüller, Acta Materialia 149
+(2018) 326-340. BibTeX entries are in
 [`references.bib`](references.bib).
 
 ## History

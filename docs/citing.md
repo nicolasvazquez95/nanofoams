@@ -9,6 +9,13 @@ code was developed:
 > [doi:10.1016/j.commatsci.2024.112884](https://doi.org/10.1016/j.commatsci.2024.112884)
 > ([arXiv:2402.12278](https://doi.org/10.48550/arXiv.2402.12278))
 
+the software, archived on Zenodo (this DOI always resolves to the latest
+version; each release also has its own):
+
+> N. Vazquez von Bibow, C. J. Ruestes, *nanofoams: periodic stochastic
+> bicontinuous structures for atomistic simulations*, Zenodo.
+> [doi:10.5281/zenodo.24637867](https://doi.org/10.5281/zenodo.24637867)
+
 and the method:
 
 > C. Soyarslan, S. Bargmann, M. Pradas, J. Weissmüller, *3D stochastic

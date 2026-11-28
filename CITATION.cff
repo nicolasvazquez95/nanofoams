@@ -3,6 +3,11 @@ message: "If you use this software, please cite the article below."
 title: "nanofoams: periodic stochastic bicontinuous structures for atomistic simulations"
 type: software
 license: MIT
+doi: "10.5281/zenodo.24637867"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24637867"
+    description: "Concept DOI, all versions (Zenodo)"
 repository-code: "https://github.com/nicolasvazquez95/nanofoams"
 authors:
   - family-names: "Vazquez von Bibow"
