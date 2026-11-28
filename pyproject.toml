@@ -24,11 +24,15 @@ keywords = [
     "materials science",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Physics",
     "Topic :: Scientific/Engineering :: Chemistry",
 ]
@@ -54,6 +58,8 @@ nanofoams = "nanofoams.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
+Documentation = "https://nicolasvazquez95.github.io/Nanofoams_Creator/"
+Changelog = "https://github.com/nicolasvazquez95/Nanofoams_Creator/blob/main/CHANGELOG.md"
 Source = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
 Issues = "https://github.com/nicolasvazquez95/Nanofoams_Creator/issues"
 
@@ -61,7 +67,7 @@ Issues = "https://github.com/nicolasvazquez95/Nanofoams_Creator/issues"
 path = "src/nanofoams/_version.py"
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/legacy", "/ref", "/.github", "*.png"]
+exclude = ["/ref", "/.github", "/.claude", "/docs/assets", "*.png"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nanofoams"]

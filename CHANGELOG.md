@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - unreleased
+
+First release as an installable package, `nanofoams`. It is a rewrite of the
+scripts written for the undergraduate thesis (2022-2023), which are kept
+unmodified in `legacy/`.
+
+### Added
+
+- `nanofoams` package with a Python API: `FoamParameters`, `generate()`,
+  `Foam`, `GaussianRandomField`, `miller_indices()`, `lattice_points()`.
+- Backends: `direct` (the thesis formula), `collapsed` (exact phase collapse),
+  `fft` (exact inverse FFT on the lattice, the default) and `cupy` (GPU).
+  Generating a 54-million-atom bcc sample takes ~3 s on a laptop CPU.
+- Analytical morphology (`predict()`): surface density, curvatures, genus
+  density, scaled genus (Soyarslan eq. 16) and reduced genus `G_V/S^3`.
+- Numerical measurement of solid fraction and surface area with marching cubes
+  (`nanofoams.measure`, optional `analysis` extra).
+- Parameter diagnostics (`check()`): percolation, anisotropy, representative
+  volume size, resolution and unreachable ligament diameters.
+- LAMMPS data-file and dump writers and readers.
+- Command line: `nanofoams generate | info | directions | suggest-h2 |
+  convert-legacy`, TOML configs, and a JSON log per run that reproduces the
+  output byte for byte.
+- Documentation site (MkDocs), quickstart notebook, `CITATION.cff`.
+- Test-suite with regression fixtures produced by the original scripts, checks
+  against Soyarslan et al. (2018) Table 1, and statistical tests.
+
+### Fixed (with respect to the thesis code)
+
+- Surface density in the log used `exp(-xi/2)` instead of `exp(-xi^2/2)`.
+- Reduced genus `G_V/S^3`: the thesis text quotes
+  `(3 pi/32)(1 - xi^2) exp(xi^2/2)`; the correct form is
+  `(pi/32)(1 - xi^2) exp(xi^2)`.
+- The TensorFlow version normalised with the requested instead of the actual
+  number of waves.
+- Directions were chosen with an unseeded random generator, so a seed did not
+  determine the foam.
+- Boxes that were not a whole number of unit cells left a gap at the periodic
+  boundary; non-periodic configurations were accepted silently.
+
+None of these affect the results of Vazquez von Bibow et al., Comput. Mater.
+Sci. 236 (2024) 112884, which use only the generation step and measure
+topology with OVITO.
+
+[0.1.0]: https://github.com/nicolasvazquez95/Nanofoams_Creator/releases/tag/v0.1.0

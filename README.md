@@ -68,7 +68,7 @@ foam.morphology.ligament_diameter  # 25.6 Angstrom
 ```
 
 See [`examples/quickstart.ipynb`](examples/quickstart.ipynb) and the
-[documentation](docs/index.md) (theory, parameter guide, CLI, API, validation).
+[documentation](https://nicolasvazquez95.github.io/Nanofoams_Creator/) (theory, parameter guide, CLI, API, validation).
 
 ## How to cite
 

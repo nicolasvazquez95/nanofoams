@@ -173,7 +173,25 @@ TF desplaza φ en 1.5·10⁻⁴, despreciable.
 - Notebook de ejemplo (y uno de Colab para GPU).
 - `CITATION.cff` con el paper de CMS 2024 y Soyarslan 2018.
 
-### Fase 7 — Release
+### Fase 7 — Release (preparado; faltan los pasos públicos)
+
+Hecho localmente: versión 0.1.0, `CHANGELOG.md`, metadata de PyPI, workflows
+`release.yml` (PyPI/TestPyPI por trusted publishing) y `docs.yml` (GitHub Pages),
+`.zenodo.json`. Wheel probado en un entorno limpio: 218 tests pasan.
+
+Pasos que requieren tu cuenta (en orden):
+1. Push de `refactor/python-package` y PR a `main`; esperar el CI verde y mergear.
+2. GitHub → Settings → Pages → Source: "GitHub Actions" (publica la doc).
+3. pypi.org y test.pypi.org → Publishing → pending publisher: owner
+   `nicolasvazquez95`, repo `Nanofoams_Creator`, workflow `release.yml`,
+   environment `pypi` / `testpypi`.
+4. (Opcional) Actions → Release → Run workflow (TestPyPI) y probar
+   `pip install -i https://test.pypi.org/simple/ nanofoams`.
+5. zenodo.org → GitHub → activar el repo (para el DOI).
+6. Crear el release `v0.1.0` en GitHub (tag `v0.1.0`): publica en PyPI y Zenodo
+   genera el DOI. Después, agregar el DOI al README y a `CITATION.cff`.
+
+Original:
 - Versionado (`0.1.0`), CHANGELOG, publicación en TestPyPI → PyPI por *trusted publishing*, DOI con Zenodo.
 - Merge a `main` y tag.
 
