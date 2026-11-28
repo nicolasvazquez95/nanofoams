@@ -47,7 +47,7 @@ class Foam:
 
     @property
     def morphology(self) -> Morphology:
-        """Analytical predictions for these parameters (see :mod:`morphology`)."""
+        """Analytical predictions for these parameters (see `morphology`)."""
         return predict(self.params)
 
     def write_lammps_data(
@@ -109,16 +109,16 @@ def generate(
 ) -> Foam:
     """Build the lattice, evaluate the random field and classify every atom.
 
-    Pass either a :class:`FoamParameters` or its fields as keyword arguments::
+    Pass either a `FoamParameters` or its fields as keyword arguments::
 
         foam = generate(lattice="bcc", lattice_parameter=3.303, cells=100,
                         solid_fraction=0.3, h2=54, seed=42)
 
     With ``ligament_diameter=...`` instead of ``h2``, H^2 is chosen as in
-    :meth:`FoamParameters.from_ligament_diameter`.
+    `FoamParameters.from_ligament_diameter`.
 
     All backends give the same result up to floating-point rounding; see
-    :mod:`nanofoams.backends` for their cost. ``backend_options`` are passed
+    `nanofoams.backends` for their cost. ``backend_options`` are passed
     to the backend (e.g. ``{"batch_size": 4096}``).
     """
     if params is None:

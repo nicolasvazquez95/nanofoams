@@ -1,29 +1,101 @@
-# Nanofoams_Creator
-Software for the generation of computational samples of bicontinuous stochastic structures. The output files have a format compatible with LAMMPS and OVITO.
+# nanofoams
 
-<img src="100a0_54_gpu.png" style="zoom:30%;" /> 
+[![CI](https://github.com/nicolasvazquez95/Nanofoams_Creator/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolasvazquez95/Nanofoams_Creator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Coming soon
+**Periodic stochastic bicontinuous structures for atomistic simulations.**
 
-- Parallel version of code
-- GPU version of code
+`nanofoams` builds atomistic samples of nanoporous metals with the
+Gaussian-random-field method of
+[Soyarslan et al. (2018)](https://doi.org/10.1016/j.actamat.2018.01.005), and
+writes them as LAMMPS data files ready for molecular dynamics.
 
-## How to cite this work
+<img src="https://raw.githubusercontent.com/nicolasvazquez95/Nanofoams_Creator/main/docs/assets/foam_100a0_54.png" width="360" alt="Nanoporous bcc foam">
 
-If you use this code for research and/or publication of scientific papers, please cite this repository, as follows:
-This work used the Nanofoams Creator code, freely available at https://github.com/nicolasvazquez95/Nanofoams_Creator
+- **Exactly periodic** sc, bcc and fcc samples.
+- **Fast.** Exact FFT evaluation generates a 54-million-atom sample in ~3 s on a
+  laptop CPU; the original implementation took ~32 h. Optional GPU backend.
+- **Reproducible.** One seed controls everything, and each run writes a JSON log
+  that regenerates identical files.
+- **Analytical morphology** (surface density, curvatures, genus) and numerical
+  measurement to check it.
+- **Sanity checks** for percolation, anisotropy and representative volume size.
 
-APA citation format:
+## Install
 
-> Vazquez von Bibow, N., Millán, E. N., & Ruestes, C. J. (2024). Topological changes and deformation mechanisms of nanoporous Ta under compression. Computational Materials Science, 236, 112884. https://doi.org/10.1016/j.commatsci.2024.112884
-> von Bibow, N. V., Millán, E. N., & Ruestes, C. J. (2024). Topological changes and deformation mechanisms of nanoporous Ta under compression. https://doi.org/10.48550/arXiv.2402.12278
+```console
+pip install nanofoams
+```
 
-Or use the _references.bib_ included in the repository (LaTex).
+Until the first PyPI release:
+`pip install "git+https://github.com/nicolasvazquez95/Nanofoams_Creator"`.
+Python 3.10+, NumPy and SciPy.
 
-## References and Acknowledgments
+## Use
 
-This work is a Python implementation written by Nicolás Vazquez and Carlos J. Ruestes, based on the article by Soyarslan et al.
+From the command line, with a TOML config:
 
-> Soyarslan, C., Bargmann, S., Pradas, M., & Weissmüller, J. (2018). 3D stochastic bicontinuous microstructures: Generation, topology and elasticity. Acta Materialia, 149, 326–340. https://doi.org/10.1016/j.actamat.2018.01.005
+```toml
+# foam.toml
+lattice = "bcc"
+lattice_parameter = 3.303   # Ta, Angstrom
+cells = 100
+solid_fraction = 0.30
+h2 = 54                     # or: ligament_diameter = 25.0
+seed = 42
+```
 
-Funded by ANPCyT PICT-2018-0773 and European Comission Grant Agreement Project 101062254 — MeNaWir - MSCA Postdoctoral Fellowships
+```console
+nanofoams generate foam.toml          # -> foam.data (+ foam.json log)
+nanofoams info foam.toml              # predicted morphology and warnings
+```
+
+From Python:
+
+```python
+import nanofoams
+
+foam = nanofoams.generate(
+    lattice="bcc",
+    lattice_parameter=3.303,
+    cells=100,
+    solid_fraction=0.30,
+    h2=54,
+    seed=42,
+)
+foam.write_lammps_data("foam.data")
+foam.morphology.ligament_diameter  # 25.6 Angstrom
+```
+
+See [`examples/quickstart.ipynb`](examples/quickstart.ipynb) and the
+[documentation](docs/index.md) (theory, parameter guide, CLI, API, validation).
+
+## How to cite
+
+If you use this code, please cite:
+
+> N. Vazquez von Bibow, E. N. Millán, C. J. Ruestes, *Topological changes and
+> deformation mechanisms of nanoporous Ta under compression*, Computational
+> Materials Science 236 (2024) 112884.
+> [doi:10.1016/j.commatsci.2024.112884](https://doi.org/10.1016/j.commatsci.2024.112884)
+
+and the method, C. Soyarslan, S. Bargmann, M. Pradas, J. Weissmüller, Acta
+Materialia 149 (2018) 326-340. BibTeX entries are in
+[`references.bib`](references.bib).
+
+## History
+
+This package rewrites the code of the undergraduate thesis of N. Vazquez
+(FCEN-UNCuyo, 2023). The original scripts are kept, unmodified, in
+[`legacy/`](legacy/) and serve as regression references for the test-suite.
+[Changes from the thesis code](docs/legacy.md) lists the corrections made since.
+
+## Acknowledgements
+
+Python implementation by Nicolás Vazquez and Carlos J. Ruestes, based on the
+article by Soyarslan et al. Funded by ANPCyT PICT-2018-0773 and European
+Commission Grant Agreement 101062254 (MeNaWir, MSCA Postdoctoral Fellowships).
+
+## License
+
+[MIT](LICENSE)

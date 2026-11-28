@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "nanofoams: periodic stochastic bicontinuous structures for atomistic simulations"
+type: software
+license: MIT
+repository-code: "https://github.com/nicolasvazquez95/Nanofoams_Creator"
+authors:
+  - family-names: "Vazquez von Bibow"
+    given-names: "Nicolás"
+  - family-names: "Ruestes"
+    given-names: "Carlos J."
+keywords:
+  - nanoporous metals
+  - bicontinuous structures
+  - Gaussian random field
+  - molecular dynamics
+  - LAMMPS
+preferred-citation:
+  type: article
+  title: "Topological changes and deformation mechanisms of nanoporous Ta under compression"
+  authors:
+    - family-names: "Vazquez von Bibow"
+      given-names: "Nicolás"
+    - family-names: "Millán"
+      given-names: "Emmanuel N."
+    - family-names: "Ruestes"
+      given-names: "Carlos J."
+  journal: "Computational Materials Science"
+  volume: 236
+  start: 112884
+  year: 2024
+  doi: "10.1016/j.commatsci.2024.112884"
+references:
+  - type: article
+    title: "3D stochastic bicontinuous microstructures: Generation, topology and elasticity"
+    authors:
+      - family-names: "Soyarslan"
+        given-names: "Celal"
+      - family-names: "Bargmann"
+        given-names: "Swantje"
+      - family-names: "Pradas"
+        given-names: "Marc"
+      - family-names: "Weissmüller"
+        given-names: "Jörg"
+    journal: "Acta Materialia"
+    volume: 149
+    start: 326
+    end: 340
+    year: 2018
+    doi: "10.1016/j.actamat.2018.01.005"

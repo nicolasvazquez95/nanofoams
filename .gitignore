@@ -159,3 +159,5 @@ code/future_releases/
 .venv/
 .ruff_cache/
 .pytest_cache/
+.claude/
+site/

@@ -30,7 +30,7 @@ BACKENDS: dict[str, str] = {
     "cupy": ".cupy_gpu",
 }
 
-#: Backend used by :func:`nanofoams.generate` when none is given.
+#: Backend used by `nanofoams.generate` when none is given.
 DEFAULT_BACKEND = "fft"
 
 

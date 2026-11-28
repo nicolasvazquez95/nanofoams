@@ -14,8 +14,10 @@ from .params import FoamParameters
 
 __all__ = ["PORE", "SOLID", "GaussianRandomField", "classify"]
 
-#: Atom types, as in the legacy output (LAMMPS types start at 1).
-SOLID, PORE = 1, 2
+#: Type of solid atoms (``f < xi``), as in the legacy output.
+SOLID = 1
+#: Type of pore sites (``f >= xi``).
+PORE = 2
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,7 @@ class GaussianRandomField:
         backend: str = DEFAULT_BACKEND,
         **options,
     ) -> np.ndarray:
-        """Evaluate ``f`` on every site of :func:`~nanofoams.lattice_points`.
+        """Evaluate ``f`` on every site of `nanofoams.lattice_points`.
 
         Same order as ``lattice_points(kind, lattice_parameter, cells)``. Backends
         with an ``evaluate_lattice`` (``fft``, ``cupy``) use the exact FFT path;
@@ -120,5 +122,5 @@ class GaussianRandomField:
 
 
 def classify(f: np.ndarray, xi: float) -> np.ndarray:
-    """Solid (:data:`SOLID`) where ``f < xi``, pore (:data:`PORE`) otherwise."""
+    """Solid (`SOLID`) where ``f < xi``, pore (`PORE`) otherwise."""
     return np.where(np.asarray(f) < xi, SOLID, PORE).astype(np.int8)

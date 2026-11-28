@@ -1,4 +1,4 @@
-"""Numerical measurement of morphology, to compare against :mod:`morphology`.
+"""Numerical measurement of morphology, to compare against `morphology`.
 
 The field is sampled exactly (by FFT) on a regular grid covering one period, and
 the interface ``f = xi`` is triangulated with marching cubes. This requires

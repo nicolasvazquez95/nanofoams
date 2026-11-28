@@ -32,7 +32,7 @@ Corrections with respect to the thesis code and text:
 * the thesis quotes ``g_V S^-3 = (3 pi / 32)(1 - xi^2) exp(xi^2 / 2)``, an
   algebra slip when combining eqs. 12 and 15 (0.245 instead of 0.094 at phi = 0.3);
 * the legacy ``g_v = G_V L^3`` uses the ligament *diameter* ``L``, not
-  Soyarslan's ``L~``; it is kept as :attr:`Morphology.genus_per_ligament_volume`.
+  Soyarslan's ``L~``; it is kept as `Morphology.genus_per_ligament_volume`.
 """
 
 from __future__ import annotations

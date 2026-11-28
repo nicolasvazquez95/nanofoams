@@ -135,7 +135,7 @@ class FoamParameters:
     ) -> FoamParameters:
         """Choose ``h2`` from a target mean ligament diameter (legacy workflow).
 
-        The achieved diameter is available as :attr:`ligament_diameter`.
+        The achieved diameter is available as `ligament_diameter`.
         """
         period = (period_cells or cells) * lattice_parameter
         h2 = suggest_h2(

@@ -39,7 +39,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "scikit-image>=0.21", "ase>=3.22"]
+test = ["pytest>=8", "scikit-image>=0.21", "ase>=3.22", "matplotlib>=3.7"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "matplotlib>=3.7"]
 # Numerical measurement of the morphology (nanofoams.measure).
 analysis = ["scikit-image>=0.21"]
 # CUDA 12 wheels; for other CUDA versions install the matching cupy-cudaXXx.

@@ -155,7 +155,19 @@ resolución (L < 4 a0) y diámetro pedido inalcanzable (> 5 %).
 - `nanofoams directions <H²>` y `nanofoams suggest-h --L 50 --phi 0.3 --a 330` (reemplaza la base de datos de H²).
 - API: `foam = nanofoams.generate(...)`, con `foam.positions`, `foam.types`, `foam.f`, `foam.solid()`, `foam.write_lammps()` y `foam.morphology`.
 
-### Fase 6 — Documentación
+### Fase 6 — Documentación ✅
+
+Hecho: sitio MkDocs Material (`mkdocs serve`): inicio, instalación, quickstart, CLI,
+teoría, guía de parámetros (con figura de cortes), backends y benchmarks,
+validación, referencia de API (mkdocstrings), cómo citar y cambios respecto de la
+tesis. README nuevo, `CITATION.cff`, `examples/quickstart.ipynb` (con badge de
+Colab). Tests que ejecutan el notebook y verifican los números citados en la doc.
+CI: job `docs` con `mkdocs build --strict`.
+
+Verificado: los errores de la tesis **no** afectan al paper de CMS 2024 (no usa S
+ni fórmulas analíticas de genus; el genus se mide con OVITO). La normalización de
+TF desplaza φ en 1.5·10⁻⁴, despreciable.
+
 - README nuevo (instalación, ejemplo mínimo, imagen, cita).
 - Docs: teoría (adaptada de la tesis), tutorial, guía de parámetros (percolación φ_B ≳ 0.16, L/L_box < 0.1, isotropía vs. número de direcciones), API, benchmarks, cómo citar.
 - Notebook de ejemplo (y uno de Colab para GPU).

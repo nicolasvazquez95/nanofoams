@@ -105,7 +105,7 @@ def write_dump(
 
 
 def read_dump(path: PathLike) -> dict[str, np.ndarray | float]:
-    """Read a single-frame text dump written by :func:`write_dump` or the
+    """Read a single-frame text dump written by `write_dump` or the
     legacy scripts. Returns the columns by name plus ``box_length``."""
     lines = Path(path).read_text().splitlines()
     n = int(lines[3])
@@ -121,7 +121,7 @@ def read_dump(path: PathLike) -> dict[str, np.ndarray | float]:
 
 
 def read_data(path: PathLike) -> dict[str, np.ndarray | float | int]:
-    """Minimal reader for data files written by :func:`write_data`."""
+    """Minimal reader for data files written by `write_data`."""
     lines = Path(path).read_text().splitlines()
     n = int(next(ln for ln in lines if ln.endswith(" atoms")).split()[0])
     n_types = int(next(ln for ln in lines if ln.endswith("atom types")).split()[0])
