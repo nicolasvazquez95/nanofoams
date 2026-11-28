@@ -6,9 +6,8 @@ from scipy.spatial import cKDTree
 
 from nanofoams.lattice import atoms_per_cell, lattice_points
 
-from conftest import Golden
+from conftest import LEGACY_KIND, Golden
 
-LEGACY_KIND = {0: "sc", 1: "bcc", 2: "fcc"}
 NEAREST = {"sc": 1.0, "bcc": np.sqrt(3) / 2, "fcc": 1 / np.sqrt(2)}
 COORDINATION = {"sc": 6, "bcc": 8, "fcc": 12}
 

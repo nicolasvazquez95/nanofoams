@@ -8,25 +8,11 @@ import pytest
 
 from nanofoams import FoamParameters, suggest_h2
 
-from conftest import Golden
+from conftest import Golden, from_golden
 
 LEGACY = Path(__file__).resolve().parents[1] / "legacy"
-LEGACY_KIND = {0: "sc", 1: "bcc", 2: "fcc"}
 
 BASE = dict(lattice="bcc", lattice_parameter=3.303, cells=20, solid_fraction=0.3, h2=54)
-
-
-def from_golden(g: Golden) -> FoamParameters:
-    p = g.params
-    return FoamParameters(
-        lattice=LEGACY_KIND[p["lattice"]],
-        lattice_parameter=p["a0"],
-        cells=p["cells"],
-        solid_fraction=p["phi_b"],
-        h2=p["h2"],
-        n_waves=p["n_waves"],
-        seed=p["seed"],
-    )
 
 
 def test_derived_quantities_match_legacy_log(golden: Golden):

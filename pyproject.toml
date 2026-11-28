@@ -38,7 +38,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=8", "scikit-image>=0.21", "ase>=3.22"]
+# Numerical measurement of the morphology (nanofoams.measure).
+analysis = ["scikit-image>=0.21"]
 # CUDA 12 wheels; for other CUDA versions install the matching cupy-cudaXXx.
 gpu = ["cupy-cuda12x>=13"]
 dev = ["nanofoams[test]", "ruff>=0.6", "pre-commit>=3"]
@@ -51,7 +53,7 @@ Source = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
 Issues = "https://github.com/nicolasvazquez95/Nanofoams_Creator/issues"
 
 [tool.hatch.version]
-path = "src/nanofoams/__init__.py"
+path = "src/nanofoams/_version.py"
 
 [tool.hatch.build.targets.sdist]
 exclude = ["/legacy", "/ref", "/.github", "*.png"]

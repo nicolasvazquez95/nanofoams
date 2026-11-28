@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from nanofoams import FoamParameters
+
 GOLDEN_DIR = Path(__file__).parent / "data" / "golden"
 GOLDEN_CASES = sorted(p.stem for p in GOLDEN_DIR.glob("*.npz"))
 
@@ -59,3 +61,19 @@ def reference_field(
     dot = points @ q.T
     total = np.cos(dot[:, :, None] + phases[None, :, :]).sum(axis=(1, 2))
     return np.sqrt(2 / phases.size) * total
+
+
+LEGACY_KIND = {0: "sc", 1: "bcc", 2: "fcc"}
+
+
+def from_golden(g: Golden) -> FoamParameters:
+    p = g.params
+    return FoamParameters(
+        lattice=LEGACY_KIND[p["lattice"]],
+        lattice_parameter=p["a0"],
+        cells=p["cells"],
+        solid_fraction=p["phi_b"],
+        h2=p["h2"],
+        n_waves=p["n_waves"],
+        seed=p["seed"],
+    )

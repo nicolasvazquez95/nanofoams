@@ -118,7 +118,26 @@ y `python benchmarks/run_benchmarks.py --backends fft cupy`.
 - Backend GPU. **Lo dejo implementado pero sin probar desde esta máquina**; lo validamos en tu desktop.
 - Script de benchmarks reproducible (`benchmarks/`), reproduciendo los casos de la tesis (100³ sc, 300³ bcc con 20000 ondas).
 
-### Fase 4 — Morfología, validación física e I/O
+### Fase 4 — Morfología, validación física e I/O ✅
+
+Hallazgos:
+- Fórmulas verificadas contra Adler & Taylor (conjuntos de excursión de campos
+  gaussianos): S (con el bug corregido), ⟨H⟩, ⟨K⟩ y G_V del legacy son correctas,
+  incluido el signo de ⟨H⟩ (normal saliente del sólido).
+- S medida con marching cubes (promedio de 6 realizaciones) coincide con la
+  teoría dentro del 1%; la fórmula vieja `exp(-xi/2)` erraba ~50% a φ = 0.3.
+- **Resuelto (tesis, ec. `Pizzagalli_g_v`)**: `g_V S⁻³ = (3π/32)(1−ξ²)e^{ξ²/2}` es un
+  error de álgebra de la tesis. Guillotte et al. (2019, ec. 5) solo *definen y miden*
+  `g_v = (g/V)·S_v⁻³`, sin fórmula analítica. Combinando las ecs. 12 y 15 de
+  Soyarslan sale `(π/32)(1−ξ²)e^{ξ²}`, confirmado con su Tabla 1 y su ec. 16
+  (φ = 0.3: 0.0937, no 0.245).
+- El `g_v` del log legacy (`G_V·L³`, con L = diámetro) no es el genus escalado de
+  Soyarslan (ec. 16: `G_V·L̃³`, con L̃ = 1.23·2π/q₀). El paquete expone ambos.
+- Tests con la Tabla 1 completa de Soyarslan (S, S_B, ⟨k_g⟩, ⟨k_m⟩ escalados).
+- La varianza de una realización fluctúa ~1/√n_dir (≈15% para H² = 54): con
+  pocas direcciones, φ medida y S varían entre semillas. Conviene documentarlo.
+- Escritura: ~1 s por 330 k átomos (data), ~3.5 s por 1 M (dump con f).
+
 - `morphology.py` con las fórmulas analíticas, con el bug de S corregido y las curvaturas verificadas contra el paper.
 - Tests estadísticos: ⟨f⟩≈0, ⟨f²⟩≈1, fracción sólida medida ≈ φ_B, C₂(r) ≈ sin(q₀r)/(q₀r).
 - Escritores LAMMPS (dump y data file) vectorizados, con opción de exportar solo la fase sólida. Tests de round-trip.

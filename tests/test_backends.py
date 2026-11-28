@@ -8,10 +8,9 @@ import pytest
 from nanofoams import FoamParameters, GaussianRandomField, generate, lattice_points
 from nanofoams.backends import BACKENDS, _kernels, get_backend
 
-from conftest import Golden
+from conftest import LEGACY_KIND, Golden
 
 CPU_BACKENDS = ["direct", "collapsed", "fft"]
-LEGACY_KIND = {0: "sc", 1: "bcc", 2: "fcc"}
 
 try:
     import cupy  # noqa: F401
