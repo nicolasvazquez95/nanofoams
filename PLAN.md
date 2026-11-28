@@ -143,7 +143,14 @@ Hallazgos:
 - Escritores LAMMPS (dump y data file) vectorizados, con opción de exportar solo la fase sólida. Tests de round-trip.
 - Opcional: medir S y genus con marching cubes (`scikit-image`) para reproducir la fig. de validación de la tesis sin OVITO.
 
-### Fase 5 — CLI y API pública
+### Fase 5 — CLI y API pública ✅
+
+Hecho: `nanofoams generate | info | directions | suggest-h2 | convert-legacy`
+(también `python -m nanofoams`), config TOML (`examples/foam.toml`), log JSON que
+reproduce la espuma byte a byte, `generate(**kwargs)`, y diagnósticos
+(`nanofoams.check`): percolación, anisotropía (< 48 direcciones), RVE (L/L_box > 0.1),
+resolución (L < 4 a0) y diámetro pedido inalcanzable (> 5 %).
+
 - `nanofoams generate config.toml -o foam.data --backend fft`.
 - `nanofoams directions <H²>` y `nanofoams suggest-h --L 50 --phi 0.3 --a 330` (reemplaza la base de datos de H²).
 - API: `foam = nanofoams.generate(...)`, con `foam.positions`, `foam.types`, `foam.f`, `foam.solid()`, `foam.write_lammps()` y `foam.morphology`.

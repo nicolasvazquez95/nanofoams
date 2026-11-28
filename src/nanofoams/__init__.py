@@ -5,6 +5,8 @@ Acta Materialia 149 (2018) 326-340, https://doi.org/10.1016/j.actamat.2018.01.00
 """
 
 from ._version import __version__
+from .config import load_config
+from .diagnostics import check
 from .directions import miller_indices, n_directions, valid_h2
 from .field import PORE, SOLID, GaussianRandomField, classify
 from .foam import Foam, generate
@@ -21,10 +23,12 @@ __all__ = [
     "GaussianRandomField",
     "Morphology",
     "__version__",
+    "check",
     "classify",
     "generate",
     "lattice_points",
     "ligament_diameter",
+    "load_config",
     "miller_indices",
     "n_directions",
     "predict",

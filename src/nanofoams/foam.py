@@ -101,13 +101,37 @@ def _describe(p: FoamParameters) -> str:
 
 
 def generate(
-    params: FoamParameters, *, backend: str = DEFAULT_BACKEND, **options
+    params: FoamParameters | None = None,
+    *,
+    backend: str = DEFAULT_BACKEND,
+    backend_options: dict | None = None,
+    **kwargs,
 ) -> Foam:
     """Build the lattice, evaluate the random field and classify every atom.
 
+    Pass either a :class:`FoamParameters` or its fields as keyword arguments::
+
+        foam = generate(lattice="bcc", lattice_parameter=3.303, cells=100,
+                        solid_fraction=0.3, h2=54, seed=42)
+
+    With ``ligament_diameter=...`` instead of ``h2``, H^2 is chosen as in
+    :meth:`FoamParameters.from_ligament_diameter`.
+
     All backends give the same result up to floating-point rounding; see
-    :mod:`nanofoams.backends` for their cost.
+    :mod:`nanofoams.backends` for their cost. ``backend_options`` are passed
+    to the backend (e.g. ``{"batch_size": 4096}``).
     """
+    if params is None:
+        if "ligament_diameter" in kwargs:
+            params = FoamParameters.from_ligament_diameter(
+                kwargs.pop("ligament_diameter"), **kwargs
+            )
+        else:
+            params = FoamParameters(**kwargs)
+    elif kwargs:
+        raise TypeError("give either params or keyword arguments, not both")
+    options = backend_options or {}
+
     field = GaussianRandomField.from_parameters(params)
     positions = lattice_points(params.lattice, params.lattice_parameter, params.cells)
     f = field.on_lattice(
