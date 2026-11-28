@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .backends import DEFAULT_BACKEND
 from .field import SOLID, GaussianRandomField, classify
 from .lattice import lattice_points
 from .params import FoamParameters
@@ -41,11 +42,23 @@ class Foam:
         return float(self.solid_mask.mean())
 
 
-def generate(params: FoamParameters, *, backend: str = "direct", **options) -> Foam:
-    """Build the lattice, evaluate the random field and classify every atom."""
+def generate(
+    params: FoamParameters, *, backend: str = DEFAULT_BACKEND, **options
+) -> Foam:
+    """Build the lattice, evaluate the random field and classify every atom.
+
+    All backends give the same result up to floating-point rounding; see
+    :mod:`nanofoams.backends` for their cost.
+    """
     field = GaussianRandomField.from_parameters(params)
     positions = lattice_points(params.lattice, params.lattice_parameter, params.cells)
-    f = field(positions, backend=backend, **options)
+    f = field.on_lattice(
+        params.lattice,
+        params.lattice_parameter,
+        params.cells,
+        backend=backend,
+        **options,
+    )
     return Foam(
         params=params,
         field=field,

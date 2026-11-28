@@ -39,6 +39,8 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+# CUDA 12 wheels; for other CUDA versions install the matching cupy-cudaXXx.
+gpu = ["cupy-cuda12x>=13"]
 dev = ["nanofoams[test]", "ruff>=0.6", "pre-commit>=3"]
 # Only needed to regenerate the golden fixtures from the legacy scripts.
 legacy = ["tqdm", "loky"]

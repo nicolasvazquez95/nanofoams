@@ -7,8 +7,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .backends import get_backend
+from .backends import DEFAULT_BACKEND, get_backend
 from .directions import miller_indices
+from .lattice import BASES, LatticeKind, lattice_points
 from .params import FoamParameters
 
 __all__ = ["PORE", "SOLID", "GaussianRandomField", "classify"]
@@ -78,6 +79,43 @@ class GaussianRandomField:
             raise ValueError(f"points must have shape (n, 3), got {points.shape}")
         return get_backend(backend).evaluate(
             points, self.wavevectors, self.phases, **options
+        )
+
+    def on_lattice(
+        self,
+        kind: LatticeKind,
+        lattice_parameter: float,
+        cells: int,
+        *,
+        backend: str = DEFAULT_BACKEND,
+        **options,
+    ) -> np.ndarray:
+        """Evaluate ``f`` on every site of :func:`~nanofoams.lattice_points`.
+
+        Same order as ``lattice_points(kind, lattice_parameter, cells)``. Backends
+        with an ``evaluate_lattice`` (``fft``, ``cupy``) use the exact FFT path;
+        others evaluate point by point.
+        """
+        module = get_backend(backend)
+        if not hasattr(module, "evaluate_lattice"):
+            points = lattice_points(kind, lattice_parameter, cells)
+            return module.evaluate(points, self.wavevectors, self.phases, **options)
+
+        period_cells = round(self.period / lattice_parameter)
+        if period_cells < 1 or not math.isclose(
+            period_cells * lattice_parameter, self.period, rel_tol=1e-9
+        ):
+            raise ValueError(
+                f"the field period ({self.period}) must be an integer number of "
+                f"lattice parameters ({lattice_parameter}) for the '{backend}' backend"
+            )
+        if cells % period_cells:
+            raise ValueError(
+                f"cells ({cells}) must be a multiple of the field period in cells "
+                f"({period_cells})"
+            )
+        return module.evaluate_lattice(
+            self.directions, self.phases, BASES[kind], period_cells, cells, **options
         )
 
 

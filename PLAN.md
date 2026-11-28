@@ -100,7 +100,20 @@ advierta claramente.
 - Corregir los puntos 2–4 del diagnóstico (semilla única, normalización, validación de caja/periodicidad).
 - Tests unitarios: enumeración de [hkl] (conteos conocidos, p. ej. H²=54 → 48 direcciones), media de direcciones ≈ 0, cero duplicados ni antipodales, periodicidad f(x) = f(x + a·e_i), conteo de átomos por red.
 
-### Fase 3 — Rendimiento
+### Fase 3 — Rendimiento ✅ (falta validar `cupy` en la desktop con GPU)
+
+Resultados en la misma laptop de la tesis (Ryzen 3 4300U), solo evaluación de f:
+
+| caso | tesis | `direct` | `collapsed` | `fft` |
+|---|---|---|---|---|
+| sc 100³, H²=54, N=2500 (1 M átomos) | 2537 s (1 core) · 820 s (4 cores) · 64 s (K80) | 72 s* | 1.6 s | **0.07 s** |
+| bcc 300³, H²=161, N=10⁴ (54 M átomos) | ~32 h (nodo CPU) · ~2.25 h (K80) | 2.7 h* | 112 s* | **2.6 s** |
+
+\* extrapolado linealmente desde un subconjunto de átomos.
+
+Para validar en la GPU: `pip install -e ".[test,gpu]"`, `pytest tests/test_backends.py -k cupy`
+y `python benchmarks/run_benchmarks.py --backends fft cupy`.
+
 - Backend `numpy_collapsed` y backend `fft`, con tests de igualdad contra `numpy_direct` (tolerancia float32).
 - Backend GPU. **Lo dejo implementado pero sin probar desde esta máquina**; lo validamos en tu desktop.
 - Script de benchmarks reproducible (`benchmarks/`), reproduciendo los casos de la tesis (100³ sc, 300³ bcc con 20000 ondas).
