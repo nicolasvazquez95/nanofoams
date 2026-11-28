@@ -14,7 +14,7 @@ reference and as the ground truth for the regression tests in
 | `nanofoams_input.txt` | Example positional input file |
 
 Do not use these for new work; use the `nanofoams` package instead.
-Known issues (fixed in the package) are listed in `PLAN.md`.
+The issues fixed in the package are listed in `docs/legacy.md`.
 
 Usage, as originally documented:
 
