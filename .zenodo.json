@@ -1,0 +1,30 @@
+{
+  "title": "nanofoams: periodic stochastic bicontinuous structures for atomistic simulations",
+  "upload_type": "software",
+  "description": "Python package to generate periodic atomistic samples of nanoporous metals (and other bicontinuous two-phase materials) with the Gaussian-random-field method of Soyarslan et al. (2018), and to write them as LAMMPS data files. Includes exact FFT evaluation, analytical morphology predictions and parameter diagnostics.",
+  "license": "MIT",
+  "creators": [
+    {"name": "Vazquez von Bibow, Nicolás"},
+    {"name": "Ruestes, Carlos J."}
+  ],
+  "keywords": [
+    "nanoporous metals",
+    "bicontinuous structures",
+    "Gaussian random field",
+    "molecular dynamics",
+    "LAMMPS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.commatsci.2024.112884",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.actamat.2018.01.005",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Funded by ANPCyT PICT-2018-0773 and European Commission Grant Agreement 101062254 (MeNaWir, MSCA Postdoctoral Fellowships)."
+}

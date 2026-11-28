@@ -1,0 +1,17 @@
+# Example nanofoams config: bcc tantalum foam as in Vazquez et al. (2024).
+# Generate with:  nanofoams generate examples/foam.toml
+# Lengths are in the units of lattice_parameter (here Angstrom).
+
+lattice = "bcc"
+lattice_parameter = 3.303
+cells = 100                 # box = 100 a0 = 330.3 A, 2 000 000 sites
+solid_fraction = 0.30
+
+# Length scale: either H^2 directly...
+h2 = 54                     # 48 directions, ligament diameter ~25.6 A
+# ...or a target ligament diameter (H^2 is then chosen for you):
+# ligament_diameter = 25.0
+# min_directions = 48
+
+n_waves = 10000
+seed = 42

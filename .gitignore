@@ -154,3 +154,10 @@ cython_debug/
 # Cosas ocultas 
 doc_hidden/
 code/future_releases/
+
+# Development
+.venv/
+.ruff_cache/
+.pytest_cache/
+.claude/
+site/
