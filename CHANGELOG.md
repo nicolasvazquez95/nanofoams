@@ -48,4 +48,4 @@ None of these affect the results of Vazquez von Bibow et al., Comput. Mater.
 Sci. 236 (2024) 112884, which use only the generation step and measure
 topology with OVITO.
 
-[0.1.0]: https://github.com/nicolasvazquez95/Nanofoams_Creator/releases/tag/v0.1.0
+[0.1.0]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.0

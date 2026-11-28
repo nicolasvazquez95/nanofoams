@@ -3,7 +3,7 @@
 # Uses PyPI "trusted publishing" (no API tokens). One-time setup, by the
 # maintainer, on pypi.org and test.pypi.org -> "Publishing" -> add a pending
 # publisher with:
-#   owner: nicolasvazquez95   repository: Nanofoams_Creator
+#   owner: nicolasvazquez95   repository: nanofoams
 #   workflow: release.yml     environment: pypi  (testpypi for TestPyPI)
 name: Release
 

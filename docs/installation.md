@@ -11,7 +11,7 @@ $ pip install nanofoams
     Install from GitHub instead:
 
     ```console
-    $ pip install "git+https://github.com/nicolasvazquez95/Nanofoams_Creator"
+    $ pip install "git+https://github.com/nicolasvazquez95/nanofoams"
     ```
 
 ## Optional extras
@@ -34,8 +34,8 @@ For a CUDA version other than 12, install the matching CuPy wheel
 ## From source
 
 ```console
-$ git clone https://github.com/nicolasvazquez95/Nanofoams_Creator
-$ cd Nanofoams_Creator
+$ git clone https://github.com/nicolasvazquez95/nanofoams
+$ cd nanofoams
 $ pip install -e ".[dev]"
 $ pytest
 ```

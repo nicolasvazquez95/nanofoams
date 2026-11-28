@@ -1,8 +1,8 @@
 site_name: nanofoams
-site_url: https://nicolasvazquez95.github.io/Nanofoams_Creator/
+site_url: https://nicolasvazquez95.github.io/nanofoams/
 site_description: Periodic stochastic bicontinuous structures for atomistic simulations
-repo_url: https://github.com/nicolasvazquez95/Nanofoams_Creator
-repo_name: nicolasvazquez95/Nanofoams_Creator
+repo_url: https://github.com/nicolasvazquez95/nanofoams
+repo_name: nicolasvazquez95/nanofoams
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2022-2026 Nicolás Vazquez von Bibow and Carlos J. Ruestes
 

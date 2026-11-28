@@ -17,7 +17,7 @@ and the method:
 > [doi:10.1016/j.actamat.2018.01.005](https://doi.org/10.1016/j.actamat.2018.01.005)
 
 BibTeX entries are in
-[`references.bib`](https://github.com/nicolasvazquez95/Nanofoams_Creator/blob/main/references.bib),
+[`references.bib`](https://github.com/nicolasvazquez95/nanofoams/blob/main/references.bib),
 and GitHub's "Cite this repository" button uses `CITATION.cff`.
 
 ## Acknowledgements

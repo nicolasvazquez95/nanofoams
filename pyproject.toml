@@ -57,11 +57,11 @@ legacy = ["tqdm", "loky"]
 nanofoams = "nanofoams.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
-Documentation = "https://nicolasvazquez95.github.io/Nanofoams_Creator/"
-Changelog = "https://github.com/nicolasvazquez95/Nanofoams_Creator/blob/main/CHANGELOG.md"
-Source = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
-Issues = "https://github.com/nicolasvazquez95/Nanofoams_Creator/issues"
+Homepage = "https://github.com/nicolasvazquez95/nanofoams"
+Documentation = "https://nicolasvazquez95.github.io/nanofoams/"
+Changelog = "https://github.com/nicolasvazquez95/nanofoams/blob/main/CHANGELOG.md"
+Source = "https://github.com/nicolasvazquez95/nanofoams"
+Issues = "https://github.com/nicolasvazquez95/nanofoams/issues"
 
 [tool.hatch.version]
 path = "src/nanofoams/_version.py"

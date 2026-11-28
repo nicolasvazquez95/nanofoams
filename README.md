@@ -1,6 +1,6 @@
 # nanofoams
 
-[![CI](https://github.com/nicolasvazquez95/Nanofoams_Creator/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolasvazquez95/Nanofoams_Creator/actions/workflows/ci.yml)
+[![CI](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Periodic stochastic bicontinuous structures for atomistic simulations.**
@@ -10,7 +10,7 @@ Gaussian-random-field method of
 [Soyarslan et al. (2018)](https://doi.org/10.1016/j.actamat.2018.01.005), and
 writes them as LAMMPS data files ready for molecular dynamics.
 
-<img src="https://raw.githubusercontent.com/nicolasvazquez95/Nanofoams_Creator/main/docs/assets/foam_100a0_54.png" width="360" alt="Nanoporous bcc foam">
+<img src="https://raw.githubusercontent.com/nicolasvazquez95/nanofoams/main/docs/assets/foam_100a0_54.png" width="360" alt="Nanoporous bcc foam">
 
 - **Exactly periodic** sc, bcc and fcc samples.
 - **Fast.** Exact FFT evaluation generates a 54-million-atom sample in ~3 s on a
@@ -28,7 +28,7 @@ pip install nanofoams
 ```
 
 Until the first PyPI release:
-`pip install "git+https://github.com/nicolasvazquez95/Nanofoams_Creator"`.
+`pip install "git+https://github.com/nicolasvazquez95/nanofoams"`.
 Python 3.10+, NumPy and SciPy.
 
 ## Use
@@ -68,7 +68,7 @@ foam.morphology.ligament_diameter  # 25.6 Angstrom
 ```
 
 See [`examples/quickstart.ipynb`](examples/quickstart.ipynb) and the
-[documentation](https://nicolasvazquez95.github.io/Nanofoams_Creator/) (theory, parameter guide, CLI, API, validation).
+[documentation](https://nicolasvazquez95.github.io/nanofoams/) (theory, parameter guide, CLI, API, validation).
 
 ## How to cite
 

@@ -3,7 +3,7 @@ message: "If you use this software, please cite the article below."
 title: "nanofoams: periodic stochastic bicontinuous structures for atomistic simulations"
 type: software
 license: MIT
-repository-code: "https://github.com/nicolasvazquez95/Nanofoams_Creator"
+repository-code: "https://github.com/nicolasvazquez95/nanofoams"
 authors:
   - family-names: "Vazquez von Bibow"
     given-names: "Nicolás"
