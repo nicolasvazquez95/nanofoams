@@ -7,12 +7,11 @@ NumPy and SciPy.
 $ pip install nanofoams
 ```
 
-!!! note "Before the first PyPI release"
-    Install from GitHub instead:
+The development version can be installed straight from GitHub:
 
-    ```console
-    $ pip install "git+https://github.com/nicolasvazquez95/nanofoams"
-    ```
+```console
+$ pip install "git+https://github.com/nicolasvazquez95/nanofoams"
+```
 
 ## Optional extras
 

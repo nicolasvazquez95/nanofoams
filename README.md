@@ -1,6 +1,9 @@
 # nanofoams
 
+[![PyPI](https://img.shields.io/pypi/v/nanofoams.svg)](https://pypi.org/project/nanofoams/)
+[![Python](https://img.shields.io/pypi/pyversions/nanofoams.svg)](https://pypi.org/project/nanofoams/)
 [![CI](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolasvazquez95/nanofoams/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://nicolasvazquez95.github.io/nanofoams/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Periodic stochastic bicontinuous structures for atomistic simulations.**
@@ -27,9 +30,9 @@ writes them as LAMMPS data files ready for molecular dynamics.
 pip install nanofoams
 ```
 
-Until the first PyPI release:
-`pip install "git+https://github.com/nicolasvazquez95/nanofoams"`.
-Python 3.10+, NumPy and SciPy.
+Requires Python 3.10+, NumPy and SciPy. Optional extras: `analysis`
+(marching-cubes measurement) and `gpu` (CuPy backend), e.g.
+`pip install "nanofoams[analysis]"`.
 
 ## Use
 
