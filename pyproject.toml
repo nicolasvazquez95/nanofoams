@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nanofoams"
+dynamic = ["version"]
+description = "Generation of periodic stochastic bicontinuous (nanoporous) atomistic samples, after Soyarslan et al. (2018)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Nicolás Vazquez von Bibow" },
+    { name = "Carlos J. Ruestes" },
+]
+keywords = [
+    "nanoporous",
+    "bicontinuous",
+    "spinodal",
+    "gaussian random field",
+    "molecular dynamics",
+    "lammps",
+    "materials science",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+dev = ["nanofoams[test]", "ruff>=0.6", "pre-commit>=3"]
+# Only needed to regenerate the golden fixtures from the legacy scripts.
+legacy = ["tqdm", "loky"]
+
+[project.urls]
+Homepage = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
+Source = "https://github.com/nicolasvazquez95/Nanofoams_Creator"
+Issues = "https://github.com/nicolasvazquez95/Nanofoams_Creator/issues"
+
+[tool.hatch.version]
+path = "src/nanofoams/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/legacy", "/ref", "/.github", "*.png"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nanofoams"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+markers = [
+    "legacy: runs the original thesis scripts (needs the [legacy] extra)",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "NPY",      # numpy-specific
+    "SIM",      # simplify
+    "RUF",      # ruff-specific
+]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
