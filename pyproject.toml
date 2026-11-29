@@ -49,8 +49,10 @@ docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "matplotlib>=3.7"]
 analysis = ["scikit-image>=0.21"]
 # CUDA 12 wheels; for other CUDA versions install the matching cupy-cudaXXx.
 gpu = ["cupy-cuda12x>=13"]
-dev = ["nanofoams[test]", "ruff>=0.6", "pre-commit>=3"]
-# Only needed to regenerate the golden fixtures from the legacy scripts.
+# Includes [legacy] so a development install runs the whole test-suite.
+dev = ["nanofoams[test,legacy]", "ruff>=0.6", "pre-commit>=3"]
+# Only needed to run the original thesis scripts in legacy/ (the tests marked
+# `legacy` and tools/make_golden.py). The package itself never imports these.
 legacy = ["tqdm", "loky"]
 
 [project.scripts]

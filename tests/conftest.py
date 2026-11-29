@@ -9,6 +9,26 @@ import pytest
 
 from nanofoams import FoamParameters
 
+
+def _gpu_available() -> bool:
+    """CuPy importable *and* able to compile and run a kernel on a device.
+
+    Importing CuPy is not enough: without a CUDA device, or without the CUDA
+    headers/NVRTC (``pip install cupy-cuda12x[ctk]``), it fails on first use.
+    """
+    try:
+        import cupy
+
+        return float((cupy.arange(3.0) ** 2).sum()) == 5.0
+    except Exception:
+        return False
+
+
+HAS_GPU = _gpu_available()
+requires_gpu = pytest.mark.skipif(
+    not HAS_GPU, reason="needs CuPy and a working CUDA device"
+)
+
 GOLDEN_DIR = Path(__file__).parent / "data" / "golden"
 GOLDEN_CASES = sorted(p.stem for p in GOLDEN_DIR.glob("*.npz"))
 

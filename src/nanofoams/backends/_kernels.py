@@ -102,11 +102,10 @@ def _scatter_add(grid: Any, idx: tuple, values: Any, xp: Any) -> None:
     if xp is np:
         np.add.at(grid, idx, values)
         return
-    # CuPy: scatter_add is reliable for real dtypes, so do real/imag separately.
-    import cupyx
-
+    # CuPy: add.at only supports real dtypes, so do real/imag separately.
+    # (cupyx.scatter_add, used before, is deprecated since CuPy 14.)
     re = xp.zeros(grid.shape, dtype=xp.float64)
     im = xp.zeros(grid.shape, dtype=xp.float64)
-    cupyx.scatter_add(re, idx, values.real)
-    cupyx.scatter_add(im, idx, values.imag)
+    xp.add.at(re, idx, values.real)
+    xp.add.at(im, idx, values.imag)
     grid += re + 1j * im

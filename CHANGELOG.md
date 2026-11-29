@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `cupy` backend: replaced `cupyx.scatter_add`, deprecated in CuPy 14, with
+  `cupy.add.at`. Results are unchanged.
+- GPU tests are now skipped when CuPy is installed but cannot run a kernel (no
+  device, or no CUDA headers), instead of failing.
+
+### Added
+
+- `tests/test_gpu.py`: the `cupy` backend checked on a real GPU against the
+  thesis fixtures, the CPU backends, `generate` and the CLI.
+- Docs: CUDA toolkit wheels (`cupy-cuda12x[ctk]`) for machines without a CUDA
+  installation, and how to run the GPU tests; the `legacy` extra is now listed.
+
+### Changed
+
+- The `dev` extra includes `legacy` (tqdm, loky), so a development install
+  runs the whole test-suite with nothing skipped.
+
 ## [0.1.1] - 2026-11-28
 
 First release archived on Zenodo, with a DOI. No changes to the code.
@@ -57,5 +78,6 @@ None of these affect the results of Vazquez von Bibow et al., Comput. Mater.
 Sci. 236 (2024) 112884, which use only the generation step and measure
 topology with OVITO.
 
+[Unreleased]: https://github.com/nicolasvazquez95/nanofoams/compare/v0.1.1...HEAD
 [0.1.1]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.0

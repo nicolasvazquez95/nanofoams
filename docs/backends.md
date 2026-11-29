@@ -61,3 +61,42 @@ $ nanofoams generate foam.toml --backend cupy
 The GPU backend runs the same kernels as the CPU ones and returns NumPy arrays.
 With the FFT path taking seconds on a CPU, a GPU mostly pays off for very large
 boxes.
+
+### CUDA toolkit
+
+CuPy compiles its kernels at run time, so besides an NVIDIA driver it needs the
+CUDA headers and NVRTC. If the CUDA toolkit is not installed on the machine
+(common on Windows and on laptops), the first GPU call fails with
+`RuntimeError: Failed to find CUDA headers`. Install the toolkit as pip wheels
+instead, matching the CuPy version:
+
+```console
+$ pip install "cupy-cuda12x[ctk]"
+```
+
+With the wheels, CuPy may still warn `CUDA path could not be detected` on
+import; the warning is harmless. A quick check that the GPU works:
+
+```console
+$ python -c "import cupy; print((cupy.arange(3.0) ** 2).sum())"
+5.0
+```
+
+The `cupy-cuda12x` wheels also work with newer drivers (e.g. a driver that
+reports CUDA 13): the driver is backward compatible.
+
+### Testing the GPU backend
+
+The GPU tests (`tests/test_gpu.py` and the `cupy` cases in
+`tests/test_backends.py`) are skipped unless CuPy can actually run a kernel on a
+device, so CI (which has no GPU) skips them. Run them locally on a machine with
+an NVIDIA GPU:
+
+```console
+$ pip install -e ".[dev,gpu]"
+$ pytest tests/test_gpu.py -v
+```
+
+They check the GPU against the thesis fixtures, the CPU backends (points,
+lattices with heavy aliasing, `generate`, the CLI) and that no deprecated CuPy
+API is used. Last verified with CuPy 14.2 on a GeForce GTX 1660 SUPER.

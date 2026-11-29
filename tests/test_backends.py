@@ -8,7 +8,7 @@ import pytest
 from nanofoams import FoamParameters, GaussianRandomField, generate, lattice_points
 from nanofoams.backends import BACKENDS, _kernels, get_backend
 
-from conftest import LEGACY_KIND, Golden
+from conftest import LEGACY_KIND, Golden, requires_gpu
 
 CPU_BACKENDS = ["direct", "collapsed", "fft"]
 
@@ -18,8 +18,6 @@ try:
     HAS_CUPY = True
 except ImportError:
     HAS_CUPY = False
-
-requires_gpu = pytest.mark.skipif(not HAS_CUPY, reason="CuPy / CUDA not available")
 
 
 def golden_field(g: Golden) -> GaussianRandomField:
