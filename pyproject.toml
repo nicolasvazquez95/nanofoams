@@ -43,7 +43,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "scikit-image>=0.21", "ase>=3.22", "matplotlib>=3.7"]
+test = ["pytest>=8", "scikit-image>=0.21", "ase>=3.22", "matplotlib>=3.7", "plotly>=5"]
 docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "matplotlib>=3.7"]
 # Numerical measurement of the morphology (nanofoams.measure).
 analysis = ["scikit-image>=0.21"]

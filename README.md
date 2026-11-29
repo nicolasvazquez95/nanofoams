@@ -6,6 +6,7 @@
 [![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://nicolasvazquez95.github.io/nanofoams/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637867.svg)](https://doi.org/10.5281/zenodo.24637867)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nicolasvazquez95/nanofoams/blob/main/examples/colab.ipynb)
 
 **Periodic stochastic bicontinuous structures for atomistic simulations.**
 
@@ -14,7 +15,13 @@ Gaussian-random-field method of
 [Soyarslan et al. (2018)](https://doi.org/10.1016/j.actamat.2018.01.005), and
 writes them as LAMMPS data files ready for molecular dynamics.
 
-<img src="https://raw.githubusercontent.com/nicolasvazquez95/nanofoams/main/docs/assets/foam_100a0_54.png" width="360" alt="Nanoporous bcc foam">
+<img src="https://raw.githubusercontent.com/nicolasvazquez95/nanofoams/main/docs/assets/gallery/solid_fraction.gif" width="360" alt="Nanoporous foam as the solid fraction changes">
+
+**Try it without installing anything:** the
+[Colab notebook](https://colab.research.google.com/github/nicolasvazquez95/nanofoams/blob/main/examples/colab.ipynb)
+builds a sample of the metal you choose, shows it in 3-D and downloads it for
+LAMMPS. More pictures in the
+[gallery](https://nicolasvazquez95.github.io/nanofoams/gallery/).
 
 - **Exactly periodic** sc, bcc and fcc samples.
 - **Fast.** Exact FFT evaluation generates a 54-million-atom sample in ~3 s on a

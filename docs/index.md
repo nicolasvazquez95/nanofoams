@@ -11,6 +11,13 @@ result is written as a LAMMPS data file, ready for molecular dynamics.
 
 ![Nanoporous bcc foam, 100 a0 box, H^2 = 54](assets/foam_100a0_54.png){ width="420" }
 
+!!! tip "Try it in your browser"
+
+    The [Colab notebook](https://colab.research.google.com/github/nicolasvazquez95/nanofoams/blob/main/examples/colab.ipynb)
+    builds a sample of the metal you choose, shows it in 3-D and downloads the
+    LAMMPS file, with nothing to install. See also the [gallery](gallery.md)
+    and the [ready-made samples](samples.md).
+
 ## Features
 
 - **Exactly periodic** samples in sc, bcc and fcc lattices, with wave vectors

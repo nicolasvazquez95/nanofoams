@@ -33,6 +33,8 @@ nav:
       - Installation: installation.md
       - Quickstart: quickstart.md
       - Command line: cli.md
+      - Gallery: gallery.md
+      - Ready-made samples: samples.md
   - User guide:
       - Theory: theory.md
       - Choosing parameters: parameters.md

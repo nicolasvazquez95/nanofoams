@@ -19,11 +19,24 @@ All notable changes to this project are documented here. The format follows
   thesis fixtures, the CPU backends, `generate` and the CLI.
 - Docs: CUDA toolkit wheels (`cupy-cuda12x[ctk]`) for machines without a CUDA
   installation, and how to run the GPU tests; the `legacy` extra is now listed.
+- `examples/colab.ipynb`: try nanofoams in the browser. Pick a metal and the
+  sample size in a form, generate (on the GPU if the runtime has one), view the
+  solid in an interactive 3-D plot and download the LAMMPS file with its log.
+  Linked from the README and the docs.
+- Gallery page with 3-D renders: solid fraction, length scale, number of
+  directions, and an atomistic Au sample; `docs/scripts/make_gallery.py`
+  regenerates them (needs pyvista).
+- Ready-made samples: `tools/make_samples.py` generates 24 MD-ready samples
+  (Au, Ag, Cu, Pt, Ta, W; 25 and 40 nm boxes; 30 and 50 % solid) that share
+  one random field, with logs, a manifest and checksums, for a Zenodo dataset.
+  Documented in the new samples page.
 
 ### Changed
 
 - The `dev` extra includes `legacy` (tqdm, loky), so a development install
   runs the whole test-suite with nothing skipped.
+- The `test` extra includes plotly, used by the Colab notebook test.
+- Quickstart notebook installs from PyPI instead of GitHub.
 
 ## [0.1.1] - 2026-11-28
 
