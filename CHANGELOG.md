@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-29
+
+GPU backend tested on a real device; Colab notebook, gallery and ready-made
+samples. Generated foams are identical to 0.1.1.
+
 ### Fixed
 
 - `cupy` backend: replaced `cupyx.scatter_add`, deprecated in CuPy 14, with
@@ -91,6 +96,7 @@ None of these affect the results of Vazquez von Bibow et al., Comput. Mater.
 Sci. 236 (2024) 112884, which use only the generation step and measure
 topology with OVITO.
 
-[Unreleased]: https://github.com/nicolasvazquez95/nanofoams/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/nicolasvazquez95/nanofoams/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.2
 [0.1.1]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.1
 [0.1.0]: https://github.com/nicolasvazquez95/nanofoams/releases/tag/v0.1.0
